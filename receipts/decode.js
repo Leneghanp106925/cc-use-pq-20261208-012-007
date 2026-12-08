@@ -18,13 +18,26 @@ function traffic(input,store,base) {
 function pos(input,base) {
   const amount = number(input.amount,1,100000000,'金额分');
   if (base.type === 'sale') {
-    keys(input,[...common,'amount','channel','sku'],'销售');
+    keys(input,[...common,'amount','channel','sku','contact'],'销售');
     requireThat(tender.includes(input.channel),'INPUT','收款渠道无效');
-    return {...base,amount,channel:input.channel,sku:label(input.sku,'商品')};
+    const row = {...base,amount,channel:input.channel,sku:label(input.sku,'商品')};
+    if (input.contact!==undefined) row.contact = label(input.contact,'会员触达编号');
+    return row;
   }
   keys(input,[...common,'amount','sale'],'退款');
   requireThat(base.type === 'refund','INPUT','未知交易类型');
   return {...base,amount,sale:label(input.sale,'原小票')};
+}
+
+function assignment(definition,input,base) {
+  keys(input,[...common,'experiment','contact','group'],'分组');
+  requireThat(base.type === 'assigned','INPUT','未知分组类型');
+  const experiment = definition.experiments.get(label(input.experiment,'实验'));
+  requireThat(experiment,'INPUT','实验未登记');
+  requireThat(base.day>=experiment.first && base.day<=experiment.last,'INPUT','分组超出实验观察期');
+  const contact = label(input.contact,'合成触达编号');
+  requireThat(input.group==='treat' || input.group==='control','INPUT','组别须为 treat 或 control');
+  return {...base,experiment:experiment.id,contact,group:input.group};
 }
 
 function marketing(input,definition,base) {
@@ -53,6 +66,7 @@ function decodeEvent(definition,store,source,day,input,ordinal) {
   }
   if (source === 'traffic') return traffic(input,store,base);
   if (source === 'pos') return pos(input,base);
+  if (source === 'experiment') return assignment(definition,input,base);
   return marketing(input,definition,base);
 }
 

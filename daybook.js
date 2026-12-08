@@ -9,7 +9,7 @@ import {readBundle} from './receipts/bundle.js';
 import {editionFiles,exportEdition} from './release/export.js';
 import {checkDelivery} from './release/verify.js';
 
-const arity = {ingest:1,'ingest-packet':1,'ingest-bundle':1,series:4,'pinned-series':5,export:2,'verify-export':2,compare:2,closeout:3,preview:3,publish:3,read:1,history:3,'source-proof':1,trace:2,'recover-lock':0};
+const arity = {ingest:1,'ingest-packet':1,'ingest-bundle':1,series:4,'pinned-series':5,export:2,'verify-export':2,compare:2,closeout:3,preview:3,publish:3,read:1,history:3,'source-proof':1,trace:2,'recover-lock':0,review:3,'review-publish':3,'review-history':3};
 
 async function json(file) {
   const bytes = await readFile(file);
@@ -24,7 +24,7 @@ async function json(file) {
 async function main(argv) {
   if (!argv.length || argv.includes('--help')) {
     process.stdout.write('门店经营日报\n使用方式：node daybook.js <口径JSON> <工作区> <命令> [参数]\n'+
-      '命令：ingest/ingest-packet/ingest-bundle 文件，preview/closeout/publish/history store|region 编号 日期，read 日报编号，compare 旧版 新版，series 范围 编号 首日 末日，pinned-series 同前再加指定日报JSON，export 日报编号 输出目录，verify-export 日报编号 交付件路径，trace 门店 日期，source-proof 批次号，recover-lock\n');
+      '命令：ingest/ingest-packet/ingest-bundle 文件，preview/closeout/publish/history store|region 编号 日期，review/review-publish/review-history store|region 编号 实验，read 版号，compare 旧版 新版，series 范围 编号 首日 末日，pinned-series 同前再加指定日报JSON，export 日报编号 输出目录，verify-export 日报编号 交付件路径，trace 门店 日期，source-proof 批次号，recover-lock\n');
     return;
   }
   const text = argv.at(-1)==='--text';
@@ -32,7 +32,7 @@ async function main(argv) {
   const [spec,folder,operation,...parameters] = argv;
   requireThat(spec && folder && Object.hasOwn(arity,operation) && arity[operation]===parameters.length,
     'INPUT','参数有误，请使用 --help 查看');
-  requireThat(!text || ['read','publish'].includes(operation),'INPUT','文本报告仅用于已发布日报');
+  requireThat(!text || ['read','publish','review-publish'].includes(operation),'INPUT','文本报告仅用于已发布日报或复盘');
   const workspace = resolve(folder);
   if (operation==='recover-lock') {
     console.log(JSON.stringify(await recoverLock(workspace)));
@@ -51,6 +51,9 @@ async function main(argv) {
   else if (operation==='export') result = await exportEdition(await app.read(a),b);
   else if (operation==='compare') result = await app.compare(a,b);
   else if (operation==='read') result = await app.read(a);
+  else if (operation==='review') result = await app.review({kind:a,id:b,experiment:c});
+  else if (operation==='review-publish') result = await app.reviewPublish({kind:a,id:b,experiment:c});
+  else if (operation==='review-history') result = await app.reviewHistory({kind:a,id:b,experiment:c});
   else if (operation==='source-proof') result = await app.sourceProof(a);
   else if (operation==='trace') result = await app.trace(a,b);
   else result = await app[operation](input);

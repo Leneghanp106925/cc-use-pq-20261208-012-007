@@ -55,7 +55,7 @@ export function dayAt(at,cutover) {
   return new Date(at+(480-cutover)*60000).toISOString().slice(0,10);
 }
 
-export const sources = Object.freeze(['traffic','pos','marketing']);
+export const sources = Object.freeze(['traffic','pos','marketing','experiment']);
 
 export function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
@@ -70,11 +70,13 @@ export function fingerprint(value) {
 }
 
 export function loadDefinition(spec) {
-  keys(spec,['stores','campaigns'],'经营口径');
+  keys(spec,['stores','campaigns','experiments'],'经营口径');
   requireThat(Array.isArray(spec.stores) && spec.stores.length > 0 && spec.stores.length <= 100,
     'INPUT','需要一至一百家门店');
   requireThat(Array.isArray(spec.campaigns) && spec.campaigns.length <= 200,
     'INPUT','活动配置无效');
+  requireThat(spec.experiments===undefined ||
+    (Array.isArray(spec.experiments) && spec.experiments.length<=50),'INPUT','实验配置无效');
   const stores = new Map();
   const campaigns = new Map();
   for (const item of spec.stores) {
@@ -96,9 +98,31 @@ export function loadDefinition(spec) {
     requireThat(!campaigns.has(id) && first<=last,'INPUT','活动范围无效');
     campaigns.set(id,{id,first,last,redeemHours:number(item.redeemHours,1,168,'核销时限')});
   }
+  const experiments = new Map();
+  for (const item of spec.experiments ?? []) {
+    keys(item,['id','campaign','first','last','basis','minControl'],'实验');
+    const id = label(item.id,'实验');
+    requireThat(!experiments.has(id),'INPUT','实验重复');
+    const campaign = label(item.campaign,'实验活动');
+    requireThat(campaigns.has(campaign),'INPUT','实验对应的活动未登记');
+    const first = date(item.first);
+    const last = date(item.last);
+    requireThat(first<=last,'INPUT','实验观察期无效');
+    let span = 0;
+    for (let day=first;;day=adjacent(day,1)) {
+      span++;
+      if (day===last) break;
+    }
+    requireThat(span<=31,'INPUT','实验观察期最多三十一天');
+    experiments.set(id,{id,campaign,first,last,basis:label(item.basis,'分组依据'),
+      minControl:number(item.minControl,1,100000,'对照样本下限')});
+  }
   const normalized = {
     stores:[...stores.values()].sort((a,b) => a.id.localeCompare(b.id)),
     campaigns:[...campaigns.values()].sort((a,b) => a.id.localeCompare(b.id)),
   };
-  return {stores,campaigns,normalized,hash:fingerprint(normalized)};
+  if (experiments.size) {
+    normalized.experiments = [...experiments.values()].sort((a,b) => a.id.localeCompare(b.id));
+  }
+  return {stores,campaigns,experiments,normalized,hash:fingerprint(normalized)};
 }

@@ -1,0 +1,102 @@
+{
+  "node": "v22.23.4",
+  "profile": "47ecb476bc2361c2b30e156e30319ecbe2b7d01720698ebe3a10effc0a0c1ee3",
+  "files": [
+    {
+      "file": "daybook.js",
+      "content": "633f1fbfc061669c3f138635c475cd2e1d52904bc4ec4b8b0a100f4247dc8288"
+    },
+    {
+      "file": "daybook/attribution.js",
+      "content": "cff352bd4fb186864098d49ff3d8209dee8eacd37d16e0b163c52c1b7770bf5e"
+    },
+    {
+      "file": "daybook/daily.js",
+      "content": "cfd34de9396f14e6209149d402c1a96d0c77ca27559618153d3c5482a5b3836f"
+    },
+    {
+      "file": "daybook/review.js",
+      "content": "a3cf4674c9016d7c45253e1cffa9075f7fd050cf215891292f8b5832ed38694d"
+    },
+    {
+      "file": "daybook/trade.js",
+      "content": "519865b46d0cdbb79e06856a15b4b64be9d34e7e2e89a156006338b9f806226f"
+    },
+    {
+      "file": "daybook/visitors.js",
+      "content": "2ae2a721c4acad35cdbac40e00464ffc5968708760f7074e49e4569d96fa47e2"
+    },
+    {
+      "file": "receipts/bundle.js",
+      "content": "18f404c0216a536e093acc66f331559a48f334b3a80638c384da30e28624083e"
+    },
+    {
+      "file": "receipts/contract.js",
+      "content": "cb66f3a6b1fdd11efcbfc939eddb3d5366bffceef8742b3733ef501a4f549126"
+    },
+    {
+      "file": "receipts/decode.js",
+      "content": "b2477238d018347113b88371d8a1fb631cb7f9ccdd59197cf2f8a4734222c9f8"
+    },
+    {
+      "file": "receipts/packet.js",
+      "content": "d6996963cf3271a49828b762a181a0313e852434a0b7cc9e82b54f5e5ba4cda1"
+    },
+    {
+      "file": "receipts/registry.js",
+      "content": "3d4cb4ea8e304f45c9e7bbf5cdc432e26d11a6b2dfa0358089cd30227b070669"
+    },
+    {
+      "file": "release/check.js",
+      "content": "50dec1d7c2fa36dee1988ccb24bca055c130011a2fbfc706784cfaae1e7dc748"
+    },
+    {
+      "file": "release/closeout.js",
+      "content": "3f44f90e8af30138dada9fcb6d49aa0e1bdf76811615729cdba99ee912ed9c69"
+    },
+    {
+      "file": "release/explain.js",
+      "content": "2faf931c29c6a08e8c660f08fc4781b248a9a01535bc060b27626cbf7639ed94"
+    },
+    {
+      "file": "release/export.js",
+      "content": "ca9e4f7ca585aa912368578309cc2c86d5b8e790d07c1555b787d601ef6c3035"
+    },
+    {
+      "file": "release/lineage.js",
+      "content": "30cf962dd752dc44ee9839962ad9f2c51dacdc509e075fe18e952508dc519ade"
+    },
+    {
+      "file": "release/series.js",
+      "content": "f2b9638373742153e3a4916d15b5de395b1726452da9cd6def54e0dcda47fd4f"
+    },
+    {
+      "file": "release/service.js",
+      "content": "7f48f54d53441c934e79d36775cd26962d43a6f5014cd617e372c15f5177f9d5"
+    },
+    {
+      "file": "release/storage.js",
+      "content": "ce416ddae3e24942d9a20182d05de7760a173ea438e0b15d00f457012543d9b3"
+    },
+    {
+      "file": "release/text.js",
+      "content": "049018b23ec980ab916e4cf36b2a7f13f3acf8d2fac95eb2a27c758099b6bfed"
+    },
+    {
+      "file": "release/verify.js",
+      "content": "bbaf11f71afdba465e5b9bf50530699076af5251c8d1da04704c9a5ce6930735"
+    },
+    {
+      "file": "scenarios/data.js",
+      "content": "ec39e199cc16429914b1d062ef36d0d801762d353b9ef3f9c7b5f1dad3feed30"
+    },
+    {
+      "file": "scenarios/experiment.js",
+      "content": "44797f890bcb02d4c8bdd5f2624e33478cabd239ba2471ad702a42f421dcb7d8"
+    },
+    {
+      "file": "scenarios/replay.js",
+      "content": "bec85776ff20f05f8baff74b0b5a72120558fa2d4ac020d7ff10c37758f4070f"
+    }
+  ]
+}

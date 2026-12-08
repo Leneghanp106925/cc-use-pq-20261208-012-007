@@ -94,3 +94,36 @@ export function pendingSources(current,previous) {
   if (!previous) return [...inputsOf(current).keys()].sort();
   return coverageDiff(previous.report,current).map(item => item.partition);
 }
+
+function withheldKeys(report) {
+  return new Set((report.withheld ?? []).map(cell =>
+    (cell.store ? cell.store+'/' : '')+cell.day+'/'+cell.source));
+}
+
+export function reviewDiff(oldEdition,newEdition) {
+  requireThat(oldEdition.policy===newEdition.policy && same(oldEdition.scope,newEdition.scope) &&
+    oldEdition.number<=newEdition.number,'COMPARISON_SCOPE','请按先后比较同一范围的有效复盘');
+  const before = oldEdition.report;
+  const after = newEdition.report;
+  const groups = ['contacts','buyers','gross','refunds','net'];
+  const effect = ['treatPerCapita','controlPerCapita','liftPerCapita','increment'];
+  const referenced = rows => rows.map(row => ({...row,ref:row.store+'/'+row.contact}));
+  const prior = withheldKeys(before);
+  const next = withheldKeys(after);
+  return {
+    scope:oldEdition.scope,from:oldEdition.id,to:newEdition.id,
+    olderIntake:oldEdition.registrySequence,newerIntake:newEdition.registrySequence,
+    status:{before:before.status,after:after.status},
+    treat:changes(before.treat,after.treat,groups),
+    control:changes(before.control,after.control,groups),
+    observed:changes(before.observed,after.observed,effect),
+    effect:changes(before.effect,after.effect,effect),
+    anomalies:keyedDiff(referenced(before.anomalies ?? []),referenced(after.anomalies ?? []),'ref',
+      ['code','touches','gross','refunds','net']),
+    sources:coverageDiff(before,after),
+    withheld:{
+      resolved:[...prior].filter(key => !next.has(key)).sort(),
+      added:[...next].filter(key => !prior.has(key)).sort(),
+    },
+  };
+}

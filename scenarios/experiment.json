@@ -1,0 +1,16 @@
+{
+  "stores":[
+    {"id":"alpha","region":"east","cutover":180,"zones":["front"]},
+    {"id":"beta","region":"east","cutover":180,"zones":["front"]},
+    {"id":"gamma","region":"west","cutover":180,"zones":["front"]},
+    {"id":"delta","region":"west","cutover":180,"zones":["front"]}
+  ],
+  "campaigns":[
+    {"id":"push-a","first":"2026-12-04","last":"2026-12-04","redeemHours":26},
+    {"id":"push-b","first":"2026-12-04","last":"2026-12-04","redeemHours":26}
+  ],
+  "experiments":[
+    {"id":"exp-a","campaign":"push-a","first":"2026-12-04","last":"2026-12-06","basis":"mod2-roster","minControl":2},
+    {"id":"exp-b","campaign":"push-b","first":"2026-12-04","last":"2026-12-06","basis":"mod2-roster","minControl":3}
+  ]
+}
